@@ -1,0 +1,77 @@
+---
+title: FreeAITokens
+sidebarTitle: Overview
+description: Use FreeAITokens with Agno to call free model tiers through one local endpoint.
+---
+
+[FreeAITokens](https://github.com/timchosen/freeaitokens) is an open-source (MIT) gateway that runs on your machine. It serves the free tiers of many providers from one OpenAI-compatible endpoint, using your own keys plus some providers that need no key.
+
+## Authentication
+
+Add free provider keys (some providers need none), then start the gateway. It prints a local token:
+
+```shell
+npx freeaitokens add
+npx freeaitokens
+```
+
+Set the token as `FREEAITOKENS_TOKEN`:
+
+<CodeGroup>
+
+```bash Mac
+export FREEAITOKENS_TOKEN=***
+```
+
+```bash Windows
+setx FREEAITOKENS_TOKEN ***
+```
+
+</CodeGroup>
+
+## Example
+
+Install the `openai` package:
+
+```shell
+uv pip install -U agno openai
+```
+
+Use `OpenAILike` with your `Agent`:
+
+<CodeGroup>
+
+```python agent.py
+from os import getenv
+
+from agno.agent import Agent
+from agno.models.openai.like import OpenAILike
+
+agent = Agent(
+    model=OpenAILike(
+        id="free",
+        api_key=getenv("FREEAITOKENS_TOKEN"),
+        base_url="http://127.0.0.1:4949/v1",
+    ),
+    markdown=True,
+)
+
+agent.print_response("Share a 2 sentence horror story.")
+```
+
+</CodeGroup>
+
+## Model IDs
+
+| `id` | Behavior |
+| --- | --- |
+| `free` | The gateway picks a free model for each request and moves to another when one runs out |
+| A provider ID, such as `groq` | Requests stay with that provider |
+
+## Notes
+
+- Requests with tools go only to models that support tool calling.
+- The gateway listens on `127.0.0.1` and must be running while your agent runs.
+- Providers that need no key can be used even after you add keys. Some free tiers may train on prompts and answers (Kilo Gateway, which needs no key, is one), so check the providers' terms before sending anything sensitive.
+
+`OpenAILike` parameters are documented in [OpenAI-compatible models](/models/providers/openai-like).
