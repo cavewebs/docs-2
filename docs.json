@@ -1832,6 +1832,12 @@
                             ]
                           },
                           {
+                            "group": "FreeAITokens",
+                            "pages": [
+                              "models/providers/gateways/freeaitokens/overview"
+                            ]
+                          },
+                          {
                             "group": "Groq",
                             "pages": [
                               "models/providers/gateways/groq/overview",
@@ -3749,6 +3755,12 @@
                               "models/providers/gateways/fireworks/usage/structured-output"
                             ]
                           }
+                        ]
+                      },
+                      {
+                        "group": "FreeAITokens",
+                        "pages": [
+                          "models/providers/gateways/freeaitokens/overview"
                         ]
                       },
                       {
